@@ -13,6 +13,8 @@ The resume highlights my experience across several key areas:
 ## Repository Structure
 
 - `resume.tex` - LaTeX source file for the resume.
+- `cover-letter.tex` - Generic master cover letter for senior/staff engineering applications (see below).
+- `new-application.sh` - Scaffolds a per-company copy of the cover letter under `applications/`.
 - `install.sh` - Script to install the needed TeX dependencies that do not come with BasicTeX.
 - `deps` - List of TeX Live packages installed by `install.sh`.
 - `lock.sh` - Regenerates `tl-lock.txt` from the build output.
@@ -44,7 +46,32 @@ cd resume
 xelatex resume.tex
 ```
 
-This will generate a `resume.pdf` file in the same directory.
+This will generate a `resume.pdf` file in the same directory. Alternatively, run plain `latexmk` at the repo root: `.latexmkrc` sets xelatex as the engine and builds both `resume.tex` and `cover-letter.tex`.
+
+## Cover Letters
+
+`cover-letter.tex` at the repo root is the **generic master** cover letter for senior/staff engineering applications. It uses the same Awesome-CV format as the resume and highlights broadly applicable strengths (systems at scale, reliability/security, data and full-stack depth, AI tooling leadership, technical leadership) with concrete metrics. Blocks that must change per posting are marked with `% TODO: per-application` comments or `[BRACKETED]` placeholders.
+
+Per-company workflow:
+
+1. Scaffold a copy:
+
+```bash
+./new-application.sh <company> [role-slug]   # e.g. ./new-application.sh netflix creative-studio-swe6
+```
+
+This creates `applications/<company>-<role-slug>/` containing a copy of `cover-letter.tex` plus symlinks to `awesome-cv.cls` and `env.tex`, so the directory compiles standalone.
+
+2. Edit the copy: fill in `\recipient`, `\lettertitle`, `\letteropening`, the About Me hook sentence, and the "Why [Company]?" section. Trim or tighten bullets as needed to keep the letter on **one page**. Set `\setbool{showrecipient}{false}` to drop the recipient name/address block (letter title then prints in line with the date) when the mailing address is unknown or you need the vertical space.
+
+3. Build inside the application directory:
+
+```bash
+cd applications/<company>-<role-slug>
+latexmk -xelatex cover-letter.tex
+```
+
+The entire `applications/` directory is gitignored: it is a local archive of per-company letters (and their PDFs), not tracked content. Keep the root `cover-letter.tex` generic; never tailor it to a single posting.
 
 ## Dependency Management
 

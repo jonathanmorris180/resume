@@ -12,6 +12,23 @@
 % Template license:
 % CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 %
+%-------------------------------------------------------------------------------
+% HOW TO USE THIS TEMPLATE
+%-------------------------------------------------------------------------------
+% This is the GENERIC master cover letter for senior/staff engineering roles.
+% Do not edit it directly for a specific job. Instead:
+%
+%   1. Run ./new-application.sh <company> [role-slug]
+%      -> creates applications/<company>-<role-slug>/cover-letter.tex
+%         (a copy of this file, with symlinks to awesome-cv.cls and env.tex)
+%   2. In the copy, fill in every % TODO: block below:
+%      \recipient, \lettertitle, \letteropening, the [BRACKETED] placeholders
+%      in the body, and the "Why [Company]?" section.
+%   3. Build from inside the application dir:
+%      cd applications/<company>-<role-slug> && latexmk -xelatex cover-letter.tex
+%
+% Keep this master generic so every application starts from the same baseline.
+%
 
 
 %-------------------------------------------------------------------------------
@@ -23,6 +40,9 @@
 
 % A4 paper size by default, use 'letterpaper' for US letter
 \documentclass[11pt, a4paper]{awesome-cv}
+
+% Contact info (single source of truth, shared with resume.tex)
+\input{env.tex}
 
 % Configure page margins with geometry
 \geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
@@ -45,6 +65,13 @@
 % Set false if you don't want to highlight section with awesome color
 \setbool{acvSectionColorHighlight}{true}
 
+% Set false to omit the recipient name/address block entirely; the letter
+% title then prints on the first line, in line with the date. Use it when the
+% recruiter's mailing address is unknown or when you need the vertical space
+% to keep the letter on one page.
+\newbool{showrecipient}
+\setbool{showrecipient}{true}
+
 % If you would like to change the social information separator from a pipe (|) to something else
 \renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
 
@@ -57,10 +84,10 @@
 % \photo[circle,noedge,left]{./examples/profile}
 \name{Jonathan}{Morris}
 \position{Senior Software Engineer}
-\address{16 Ironwood Ct., Middletown, NJ 07748}
+\address{\envaddress}
 
-\mobile{+1 (720) 499-6358}
-\email{jonathanmorris678@gmail.com}
+\mobile{\envphone}
+\email{\envemail}
 %\dateofbirth{January 1st, 1970}
 % \homepage{www.posquit0.com}
 \github{jonathanmorris180}
@@ -86,24 +113,68 @@
 %	LETTER INFORMATION
 %	All of the below lines must be filled out
 %-------------------------------------------------------------------------------
-% The company being applied to
+% TODO: per-application -- the company being applied to.
+% Ignored while showrecipient=false; delete or keep for reference.
 \recipient
   {Company Recruitment Team}
-  {Google Inc.\\1600 Amphitheatre Parkway\\Mountain View, CA 94043}
+  {[Company Name Inc.]\\{}[Street Address]\\{}[City, State ZIP]}
 % The date on the letter, default is the date of compilation
 \letterdate{\today}
-% The title of the letter
-\lettertitle{Job Application for Software Engineer}
-% How the letter is opened
-\letteropening{Dear Mr./Ms./Dr. LastName,}
+% TODO: per-application -- the title of the letter
+\lettertitle{Job Application for [Role Title]}
+% TODO: per-application -- how the letter is opened (use recruiter/hiring
+% manager name if known, otherwise "Dear Hiring Manager,")
+\letteropening{Dear Hiring Manager,}
 % How the letter is closed
 \letterclosing{Sincerely,}
 % Any enclosures with the letter
-% \letterenclosure[Attached]{Curriculum Vitae}
+% \letterenclosure[Attached]{Resume}
 
 
 %-------------------------------------------------------------------------------
 \begin{document}
+
+% Honor \ifbool{showrecipient}: when false, print the letter title in line
+% with the date and skip the recipient name/address block (saves ~4 lines).
+% Otherwise this is a verbatim copy of awesome-cv's \makelettertitle.
+\makeatletter
+\renewcommand*{\makelettertitle}{%
+  \vspace{8.4mm}
+  \setlength\tabcolsep{0pt}
+  \setlength{\extrarowheight}{0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
+    \ifbool{showrecipient}
+      {\ifthenelse{\isundefined{\@recipientname}}{}{\recipienttitlestyle{\@recipientname}}}
+      {\ifthenelse{\isundefined{\@lettertitle}}{}{\lettertitlestyle{\@lettertitle}}}
+    & \letterdatestyle{\@letterdate}
+  \end{tabular*}
+  \ifbool{showrecipient}
+    {%
+      \ifthenelse{\isundefined{\@recipientaddress}}
+        {\\\\}
+        {%
+          \begin{singlespace}
+            \recipientaddressstyle{\@recipientaddress} \\\\
+          \end{singlespace}
+        }
+      \ifthenelse{\isundefined{\@lettertitle}}
+        {}
+        {\lettertitlestyle{\@lettertitle} \\\\}
+    }
+    {\\\\}
+  \lettertextstyle{\@letteropening}
+}
+\makeatother
+
+% Trim the closing block's trailing blank line so the letter fits on one page
+% (the class version ends with an extra \\ that pushes the signature over)
+\makeatletter
+\renewcommand*{\makeletterclosing}{%
+  \vspace{2mm}
+  \lettertextstyle{\@letterclosing} \\\\
+  \letternamestyle{\@firstname\ \@lastname}%
+}
+\makeatother
 
 % Print the header with above personal information
 % Give optional argument to change alignment(C: center, L: left, R: right)
@@ -125,14 +196,28 @@
 \begin{cvletter}
 
 \lettersection{About Me}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis ullamcorper neque sit amet lectus facilisis sed luctus nisl iaculis. Vivamus at neque arcu, sed tempor quam. Curabitur pharetra tincidunt tincidunt. Morbi volutpat feugiat mauris, quis tempor neque vehicula volutpat. Duis tristique justo vel massa fermentum accumsan. Mauris ante elit, feugiat vestibulum tempor eget, eleifend ac ipsum. Donec scelerisque lobortis ipsum eu vestibulum. Pellentesque vel massa at felis accumsan rhoncus.
 
-\lettersection{Why Google?}
-Suspendisse commodo, massa eu congue tincidunt, elit mauris pellentesque orci, cursus tempor odio nisl euismod augue. Aliquam adipiscing nibh ut odio sodales et pulvinar tortor laoreet. Mauris a accumsan ligula. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse vulputate sem vehicula ipsum varius nec tempus dui dapibus. Phasellus et est urna, ut auctor erat. Sed tincidunt odio id odio aliquam mattis. Donec sapien nulla, feugiat eget adipiscing sit amet, lacinia ut dolor. Phasellus tincidunt, leo a fringilla consectetur, felis diam aliquam urna, vitae aliquet lectus orci nec velit. Vivamus dapibus varius blandit.
+I am a senior software engineer with 6+ years of experience building and scaling backend systems in the ads and revenue domain. At Spotify, I worked on the core ads team supporting systems that process over \$1.8B in ad sales, maintaining 30+ backend services in Java and Python. At DoorDash, I lead architecture and delivery for an enterprise-wide SaaS migration and provide technical oversight for applications covering \$700M+ in ad revenue. % TODO: per-application -- add a one-line hook tying your background to this specific role/team, e.g. "[Company]'s work on [specific area] is exactly what I'm looking for next."
 
 \lettersection{Why Me?}
-Duis sit amet magna ante, at sodales diam. Aenean consectetur porta risus et sagittis. Ut interdum, enim varius pellentesque tincidunt, magna libero sodales tortor, ut fermentum nunc metus a ante. Vivamus odio leo, tincidunt eu luctus ut, sollicitudin sit amet metus. Nunc sed orci lectus. Ut sodales magna sed velit volutpat sit amet pulvinar diam venenatis.
 
+\begin{itemize}
+  \item \textbf{Systems at scale.} I've owned and modernized 30+ production services (Java, Python, Go, gRPC/REST, Kubernetes, GCP/AWS) behind billions of dollars in ad sales, including integrations with Google Ad Manager and internal ad servers.
+  \item \textbf{Reliability and security.} I own reliability end-to-end: SLOs as code with Terraform, Grafana dashboards over ClickHouse events/logs/traces, and alerting via Chronosphere and Rootly. I built the internal data tool used to remediate a major 2025 cybersecurity incident, and at Spotify resolved a live incident with a Java service that saved \$4.4M in makegoods.
+  \item \textbf{Data and full-stack depth.} I've designed NoSQL schemas, built Python/Airflow ETL pipelines for an Iceberg/S3/Parquet data lake, and shipped React/TypeScript frontend work.
+  \item \textbf{AI tooling leadership.} I drove organization-wide AI adoption at DoorDash, pioneering harness engineering and software factory practices from experimentation through production, cutting build time for major projects by 5--10x.
+  \item \textbf{Technical leadership.} I lead architecture and strategy for a SaaS migration projected to eliminate \$20M+ in annual licensing costs, align product, design, and 10+ partner teams on ambiguous roadmaps, and mentor engineers ramping up on our systems. As the founder of Forcecode (2,700+ users), I'm as comfortable in greenfield builds as in legacy modernization.
+\end{itemize}
+
+\lettersection{Why [Company]?}
+
+% TODO: per-application -- replace this entire section. Cover:
+%   1. What specifically excites you about this company/team/product
+%   2. How your background maps to the role's stated problems
+%   3. Optionally, a sentence on the interviewer/recruiter or team's recent work
+[One short paragraph customized for this posting. Reference the specific team, product, or technical challenge from the job description, and connect it directly to the relevant experience above.]
+
+I've attached my resume for reference. If my background looks like a fit, I'd love the chance to chat with you and the team. Thank you for your time!
 \end{cvletter}
 
 

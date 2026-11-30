@@ -2,6 +2,9 @@
 env.tex
 *.pdf
 
+# Per-company cover letter archive (scaffolded by ./new-application.sh)
+applications/
+
 ## Core latex/pdflatex auxiliary files:
 *.aux
 *.lof
