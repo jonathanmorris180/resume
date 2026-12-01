@@ -22,8 +22,9 @@
 %      -> creates applications/<company>-<role-slug>/cover-letter.tex
 %         (a copy of this file, with symlinks to awesome-cv.cls and env.tex)
 %   2. In the copy, fill in every % TODO: block below:
-%      \recipient, \lettertitle, \letteropening, the [BRACKETED] placeholders
-%      in the body, and the "Why [Company]?" section.
+%      \lettertitle, \letteropening, the [BRACKETED] placeholders in the
+%      body, and the "Why [Company]?" section. (\recipient only matters if
+%      you set showrecipient to true, e.g. for a mailed letter.)
 %   3. Build from inside the application dir:
 %      cd applications/<company>-<role-slug> && latexmk -xelatex cover-letter.tex
 %
@@ -66,11 +67,11 @@
 \setbool{acvSectionColorHighlight}{true}
 
 % Set false to omit the recipient name/address block entirely; the letter
-% title then prints on the first line, in line with the date. Use it when the
-% recruiter's mailing address is unknown or when you need the vertical space
-% to keep the letter on one page.
+% title then prints on the first line, in line with the date. Online and
+% emailed applications don't need the block, and omitting it saves vertical
+% space for a one-page letter. Set true for a mailed letter.
 \newbool{showrecipient}
-\setbool{showrecipient}{true}
+\setbool{showrecipient}{false}
 
 % If you would like to change the social information separator from a pipe (|) to something else
 \renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
@@ -113,8 +114,8 @@
 %	LETTER INFORMATION
 %	All of the below lines must be filled out
 %-------------------------------------------------------------------------------
-% TODO: per-application -- the company being applied to.
-% Ignored while showrecipient=false; delete or keep for reference.
+% Only printed when showrecipient=true (e.g. a mailed letter); otherwise
+% ignored, so it can stay as-is or be deleted.
 \recipient
   {Company Recruitment Team}
   {[Company Name Inc.]\\{}[Street Address]\\{}[City, State ZIP]}
@@ -197,27 +198,46 @@
 
 \lettersection{About Me}
 
-I am a senior software engineer with 6+ years of experience designing and scaling backend systems at high-growth tech companies like Spotify and DoorDash. In my current role, I drive key architectural and delivery decisions for my team's portion of an enterprise-wide SaaS migration projected to eliminate \$20M+ in annual licensing costs. I also owned the end-to-end build of a sales forecasting platform covering \$700M+ in revenue and remain the go-to expert on its internals. At Spotify, I maintained 30+ backend services and libraries supporting systems that process over \$1.8B in sales and was a key player in major cross-functional initiatives, including an internal ad server build that saved millions in contract fees for the company. % TODO: per-application -- add a one-line hook tying your background to this specific role/team, e.g. "[Company]'s work on [specific area] is exactly what I'm looking for next."
+% TODO: per-application -- fill in [Role Title], [Company], and the bracketed
+% hook sentence (the specific product, team, or challenge that drew you to this
+% role, tied to your closest matching experience). Write the hook last, after
+% you've chosen which "Why Me?" bullets to keep, so the two line up.
+I'm excited to apply for the [Role Title] role at [Company]. [One sentence on the product, team, or challenge that drew you to it, tied to your closest matching experience.] I'm a senior software engineer with 6+ years of experience designing and scaling backend systems at high-growth companies like Spotify and DoorDash, and I'm the person teams turn to when the stakes are high or the path is unclear.
 
-\lettersection{Why Me?}
-
-\begin{itemize}
-  \item \textbf{Systems at scale.} I've owned and modernized production services (Java, Python, Go, gRPC/REST, Kubernetes, GCP/AWS) responsible for billions of dollars in revenue.
-  \item \textbf{Reliability and security.} Monitoring, reliability, and security are key to how I work. At DoorDash, I leverage SLOs as code (Terraform), Grafana dashboards over ClickHouse events/logs/traces, and alerting via Chronosphere and Rootly. In 2025, I built an internal tool used to remediate a major 2025 cybersecurity incident at DoorDash, and at Spotify, I resolved a live incident with a Java service that saved \$4.4M in makegoods.
-  \item \textbf{Full-stack depth.} I've designed NoSQL and relational schemas, built Python/Airflow ETL pipelines for an Iceberg/S3/Parquet data lake, and shipped React/TypeScript frontend work.
-  \item \textbf{AI tooling experience.} I drove organization-wide AI adoption at DoorDash, pioneering harness engineering and software factory practices to help cut build time for major projects by 5--10x.
-  \item \textbf{Technical leadership.} Across multiple roles, I've worked with product, design, and partner engineering teams on ambiguous roadmaps while mentoring engineers ramping up on our systems. As the founder of Forcecode (an online learning platform), I'm as comfortable with greenfield builds as I am in legacy systems.
-\end{itemize}
+At DoorDash, I drive key architectural and delivery decisions for my team's portion of an enterprise-wide SaaS migration projected to eliminate \$20M+ in annual licensing costs, and I owned the end-to-end build of a sales forecasting platform covering \$700M+ in revenue. I remain the go-to expert on its internals. At Spotify, I maintained 30+ backend services supporting systems that process over \$1.8B in ad sales, and I kicked off the strategy for migrating off Google Ad Manager to Spotify's internal ad server during Hack Week 2024, which grew into a company initiative that saved millions in contract fees.
 
 \lettersection{Why [Company]?}
 
-% TODO: per-application -- replace this entire section. Cover:
-%   1. What specifically excites you about this company/team/product
-%   2. How your background maps to the role's stated problems
-%   3. Optionally, a sentence on the interviewer/recruiter or team's recent work
-[One short paragraph customized for this posting. Reference the specific team, product, or technical challenge from the job description, and connect it directly to the relevant experience above.]
+% TODO: per-application -- replace the bracketed text below. Cover:
+%   1. What specifically draws you to this company/team/product or its
+%      technical challenge
+%   2. Which experience above maps most directly onto the role's stated problems
+%   3. What you'd aim to contribute
+%   (Optionally, a sentence on the team's or interviewer's recent work.)
+[Two to three sentences: what draws you to the team's product or technical challenge, which experience above maps most directly onto it, and what you'd aim to contribute.]
 
-I've attached my resume for reference. If my background looks like a fit, I'd love the chance to chat with you and the team. Thank you for your time.
+\lettersection{Why Me?}
+
+% TODO: per-application -- keep the three or four bullets that best match the
+% posting, and trade others in from the swap-in list below the itemize.
+\begin{itemize}
+  \item \textbf{Systems at scale.} I've owned and modernized production services (Java, Python, Kubernetes, GCP/AWS) responsible for billions of dollars in revenue, and I'm comfortable across the stack, from NoSQL schemas and Airflow data pipelines to React/TypeScript frontends.
+  \item \textbf{Reliability and security.} They're central to how I work. At DoorDash, I define SLOs as code and build the dashboards and alerting behind them, and I won the monthly ``Security Hero'' award, on the CSO's direct nomination, for building an internal tool on my own to remediate a major cybersecurity incident. At Spotify, a bug dropped default targeting from some campaigns, putting advertisers who must avoid sensitive audiences at risk. I wrote a Java service that restored it through the Google Ad Manager APIs. We caught the issue before any advertiser noticed, enabling proactive communication and saving \$4.4M in potential makegoods (advertiser compensation).
+  \item \textbf{Applied AI.} I drove organization-wide AI adoption at DoorDash, pioneering harness engineering and software factory practices that cut build time for major projects by 5--10x without compromising quality or security.
+  \item \textbf{Technical leadership.} I've aligned product, design, and 10+ partner engineering teams on ambiguous roadmaps while mentoring engineers ramping up on our systems. In my spare time, I run Forcecode, an online learning platform I founded for developers (2,700+ users) that I run in my spare time. It keeps me as comfortable with greenfield builds as I am in legacy systems.
+\end{itemize}
+
+% SWAP-IN BULLETS (not printed). Trade these in for a bullet above, depending
+% on the role. Already escaped, so they can be pasted into the itemize as-is.
+%   \item \textbf{Measurable delivery.} Undertook a major JavaScript-to-TypeScript migration in Spotify's order management system, cutting hotfixes by 10\%, and implemented the primary backend changes for Unified Ad Accounts, which reduced duplicate ad account data in Salesforce by 95\%.
+%   \item \textbf{Revenue impact.} Built the capability to serve combined SAI/DAI podcast ads in Spotify's order management system, increasing Spotify Audience Network revenue by 5\%.
+%   \item \textbf{Data engineering.} Designed NoSQL schemas for multiple applications and built Python/Airflow ETL pipelines for an Iceberg/S3/Parquet data lake.
+%   \item \textbf{Developer productivity.} Built a Chrome extension during Hack Week 2023 that improved Salesforce developer productivity by 20\%.
+%   \item \textbf{Open source.} Core maintainer of salesforce.nvim, a Neovim plugin with 39+ GitHub stars and 7+ contributors, featured on dotfyle.com.
+%   \item \textbf{Music (audio, creative, or ed-tech roles only).} Before engineering, I earned a Doctor of Musical Arts, so [audio / creative / learning] work is personal to me.
+
+% TODO: per-application -- replace [specific challenge from the posting].
+I've attached my resume for reference. I'd welcome the chance to talk through how I'd approach [specific challenge from the posting] with you and the team. Thank you for your time and consideration.
 \end{cvletter}
 
 
