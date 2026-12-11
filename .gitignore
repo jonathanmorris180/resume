@@ -311,3 +311,9 @@ TSWLatexianTemp*
 
 # Actual cover letters
 cover-letters/*
+
+# AI plans
+plans/*
+
+# log files
+*log.md
